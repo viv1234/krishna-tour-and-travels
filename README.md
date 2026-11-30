@@ -50,9 +50,13 @@ with the enquiry pre-filled and shows a confirmation message.
 
 ## Deploying
 
-It is a static single-page app. `public/_redirects` (Netlify) and `vercel.json` (Vercel) route all
-paths to `index.html` so direct links such as `/contact` work. For other hosts, configure an
-equivalent fallback to `index.html`.
+It is a static single-page app, so every path must fall back to `index.html` for direct links such
+as `/contact` to work.
+
+- **Cloudflare** (Workers / `npx wrangler deploy`): `wrangler.jsonc` serves `dist/` with
+  `not_found_handling: "single-page-application"`. Build command `npm run build`.
+- **Vercel**: `vercel.json` rewrites all paths to `index.html`.
+- **Other hosts**: configure an equivalent fallback to `index.html`.
 
 ## Image credits
 

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deployment (used by `npx wrangler deploy`)
+  "name": "krishna-tour-and-travels",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for unknown paths so React Router links like /contact work
+    "not_found_handling": "single-page-application"
+  }
+}
