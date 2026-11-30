@@ -13,15 +13,15 @@ export default function Logo({ onDark = false, className = '' }: LogoProps) {
     <img
       src={onDark ? site.logoUrlLarge : site.logoUrl}
       alt={`${site.name} logo`}
-      width={452}
-      height={140}
-      className={onDark ? 'h-14 w-auto sm:h-16' : 'h-12 w-auto sm:h-14 lg:h-16'}
+      width={283}
+      height={200}
+      className={onDark ? 'h-28 w-auto' : 'h-[4.25rem] w-auto lg:h-[5.25rem]'}
     />
   )
 
   return (
     <Link to="/" className={`inline-flex shrink-0 items-center ${className}`} aria-label={`${site.name} – Home`}>
-      {onDark ? <span className="rounded-2xl bg-white px-4 py-3 shadow-card">{img}</span> : img}
+      {onDark ? <span className="rounded-2xl bg-white px-5 py-3 shadow-card">{img}</span> : img}
     </Link>
   )
 }
