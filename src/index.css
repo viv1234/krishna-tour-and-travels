@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-royal-50: #eef3ff;
+  --color-royal-100: #dbe4ff;
+  --color-royal-200: #bccdff;
+  --color-royal-300: #8eaafc;
+  --color-royal-400: #5b7ef5;
+  --color-royal-500: #3557e6;
+  --color-royal-600: #2440c9;
+  --color-royal-700: #1f34a1;
+  --color-royal-800: #1a2f7a;
+  --color-royal-900: #14225a;
+  --color-royal-950: #0b1438;
+
+  --color-gold-50: #fff8eb;
+  --color-gold-100: #feecc7;
+  --color-gold-200: #fdd889;
+  --color-gold-300: #fbc04b;
+  --color-gold-400: #f5a623;
+  --color-gold-500: #e8890c;
+  --color-gold-600: #c76707;
+  --color-gold-700: #9e480a;
+
+  --color-sand: #faf7f1;
+
+  --shadow-card: 0 1px 2px rgb(20 34 90 / 0.04), 0 8px 24px -8px rgb(20 34 90 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(20 34 90 / 0.06), 0 22px 44px -16px rgb(20 34 90 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-royal-950;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-gold-200 text-royal-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 active:scale-[0.98];
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600;
+  }
+  .btn-gold {
+    @apply btn bg-gold-400 text-royal-950 shadow-lg shadow-gold-500/25 hover:bg-gold-300;
+  }
+  .btn-royal {
+    @apply btn bg-royal-800 text-white shadow-lg shadow-royal-900/20 hover:bg-royal-700;
+  }
+  .btn-outline-light {
+    @apply btn border border-white/40 text-white backdrop-blur-sm hover:bg-white/10;
+  }
+  .btn-outline {
+    @apply btn border border-royal-200 text-royal-800 hover:border-royal-800 hover:bg-royal-50;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5a];
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.animate-hero-zoom {
+  animation: hero-zoom 9s ease-out both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-enter {
+  animation: page-in 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-hero-zoom, .animate-fade-up, .page-enter { animation: none; }
+}
